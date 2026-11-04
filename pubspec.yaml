@@ -1,0 +1,51 @@
+name: app_nasa_yuwe
+description: "Aplicación para aprender el Nasa Yuwe."
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.2        # inyección y notificación de controladores
+  audioplayers: ^6.1.0    # audio multiplataforma
+  csv: ^6.0.0             # parseo del diccionario
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/
+    - assets/images/background/
+    - assets/images/characters/
+    - assets/images/icons/
+    - assets/images/vocals/vocales_sencillas/
+    - assets/images/vocals/vocales_largas/
+    - assets/images/vocals/vocales_nasales/
+    - assets/images/vocals/vocales_nasales_alargadas/
+    - assets/images/vocals/vocales_nasales_interruptas/
+    - assets/images/vocals/vocales_interruptas/
+    - assets/images/vocals/vocales_nasales_aspiradas/
+    - assets/images/vocals/vocales_aspiradas/
+    
+
+    #Audios
+    - assets/audio/home/
+    - assets/audio/vocals/vocals_sencillas/
+    - assets/audio/vocals/vocals_largas/
+    - assets/audio/vocals/vocals_nasales_alargadas/
+    - assets/audio/vocals/vocals_nasales/
+    - assets/audio/vocals/vocals_nasales_interruptas/
+    - assets/audio/vocals/vocals_interruptas/
+    - assets/audio/vocals/vocals_nasales_aspiradas/
+    - assets/audio/vocals/vocals_aspiradas/
