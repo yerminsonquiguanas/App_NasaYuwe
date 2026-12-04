@@ -8,11 +8,9 @@ import '../../../models/vocals_model.dart';
 import '../../widgets/module_header.dart';
 import '../../widgets/widgets_toys.dart';
 
-/// Proporción ancho/alto de los botones. Las imágenes deben exportarse así
-/// (p. ej. 816 × 240 px) para que no se deformen.
-const _proporcion = 3.4;
-const _altoMin = 64.0;
-const _altoMax = 170.0;
+// Mantenemos la proporción pero ya no limitará el tamaño de forma estricta
+const _altoMin = 80.0; // Aumentamos el alto mínimo
+// Aumentamos el alto máximo
 
 class VocalesView extends StatefulWidget {
   const VocalesView({super.key});
@@ -30,7 +28,6 @@ class _VocalesViewState extends State<VocalesView>
   void initState() {
     super.initState();
     _controller = context.read<VocalsController>();
-    // Los botones aparecen uno tras otro al abrir la pantalla.
     _anim = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 900),
@@ -52,7 +49,6 @@ class _VocalesViewState extends State<VocalesView>
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Fondo de fieltro (el mismo para todos los módulos).
           Image.asset(
             AppAssets.backgroundFieltro,
             fit: BoxFit.cover,
@@ -105,7 +101,7 @@ class _VocalesViewState extends State<VocalesView>
 }
 
 /// Reparte los botones en 2 columnas (o 1 si la pantalla es angosta)
-/// manteniendo siempre la proporción de las imágenes.
+/// haciendo que ocupen todo el espacio disponible (estirándolos).
 class _Botonera extends StatelessWidget {
   const _Botonera({
     required this.categorias,
@@ -121,40 +117,31 @@ class _Botonera extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
-        final columnas = c.maxWidth >= 560 ? 2 : 1;
+        final columnas = c.maxWidth >= 600 ? 2 : 1; // Ajustado a 600 para pantallas un poco más anchas
         final filas = (categorias.length / columnas).ceil();
-        final espacio = (c.maxWidth * 0.02).clamp(8.0, 20.0);
+        final espacio = (c.maxWidth * 0.025).clamp(10.0, 24.0);
 
-        // El tamaño lo limita lo que se acabe primero: alto o ancho.
-        final anchoMax = (c.maxWidth - espacio * (columnas - 1)) / columnas;
-        final altoPorFila = (c.maxHeight - espacio * (filas - 1)) / filas;
+        // Calculamos el ancho y alto exactos disponibles para cada celda
+        final anchoCelda = (c.maxWidth - espacio * (columnas - 1)) / columnas;
+        final altoCelda = (c.maxHeight - espacio * (filas - 1)) / filas;
 
-        var alto = altoPorFila < anchoMax / _proporcion
-            ? altoPorFila
-            : anchoMax / _proporcion;
-        var cabe = true;
-        if (alto < _altoMin) {
-          // No caben todos con tamaño cómodo: se vuelve desplazable.
-          cabe = false;
-          alto = _altoMin < anchoMax / _proporcion
-              ? _altoMin
-              : anchoMax / _proporcion;
-        }
-        if (alto > _altoMax) alto = _altoMax;
-        final ancho = alto * _proporcion;
+        // Si el alto de la celda es muy pequeño, forzamos un scroll
+        final cabe = altoCelda >= _altoMin;
 
         final paso = 0.5 / categorias.length;
-
         final contenido = <Widget>[];
+
         for (var f = 0; f < filas; f++) {
           final fila = <Widget>[];
           for (var k = 0; k < columnas; k++) {
             final i = f * columnas + k;
             if (k > 0) fila.add(SizedBox(width: espacio));
+            
+            // La tarjeta ocupa todo el ancho y alto de la celda calculada
             fila.add(
               SizedBox(
-                width: ancho,
-                height: alto,
+                width: anchoCelda,
+                height: cabe ? altoCelda : _altoMin, // Si no cabe, usa el alto mínimo
                 child: i < categorias.length
                     ? Aparece(
                         animacion: animacion,
@@ -208,37 +195,46 @@ class _BotonFieltro extends StatelessWidget {
             return Stack(
               fit: StackFit.expand,
               children: [
-                // Se decodifica al tamaño real en pantalla: ahorra memoria.
+                // Imagen de fondo (se estira para llenar la tarjeta grande)
                 Image.asset(
                   categoria.imagen,
-                  fit: BoxFit.fill,
+                  fit: BoxFit.fill, // Usamos fill para que llene toda la tarjeta sin importar su forma
                   cacheWidth: (ancho * dpr).round(),
                   errorBuilder: (_, __, ___) => _FondoRespaldo(
                     color: categoria.colorRespaldo,
                     alto: alto,
                   ),
                 ),
-                // El texto va por código: nítido, editable y accesible.
+                // Texto sobre la imagen
                 Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: ancho * 0.2,
+                    horizontal: ancho * 0.15,
                     vertical: alto * 0.1,
                   ),
                   child: Center(
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: SizedBox(
-                        width: ancho * 0.6,
+                        width: ancho * 0.7,
                         child: Text(
                           categoria.nombre.toUpperCase(),
                           textAlign: TextAlign.center,
                           maxLines: 2,
                           style: TextStyle(
-                            fontSize: (alto * 0.2).clamp(11.0, 24.0),
-                            fontWeight: FontWeight.w800,
+                            // El texto ahora escala dinámicamente con el alto de la tarjeta
+                            fontSize: (alto * 0.28).clamp(14.0, 32.0),
+                            fontWeight: FontWeight.w900,
                             height: 1.1,
-                            letterSpacing: 0.4,
+                            letterSpacing: 0.5,
                             color: categoria.colorTexto,
+                            shadows: [
+                              // Sombra sutil al texto para que resalte sobre la imagen
+                              Shadow(
+                                color: Colors.black.withValues(alpha: 0.3),
+                                blurRadius: 4,
+                                offset: const Offset(1, 1),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -254,7 +250,6 @@ class _BotonFieltro extends StatelessWidget {
   }
 }
 
-/// Aspecto del botón mientras no exista su imagen.
 class _FondoRespaldo extends StatelessWidget {
   const _FondoRespaldo({required this.color, required this.alto});
 
@@ -270,10 +265,10 @@ class _FondoRespaldo extends StatelessWidget {
           end: Alignment.bottomCenter,
           colors: [Color.lerp(color, Colors.white, 0.25)!, color],
         ),
-        borderRadius: BorderRadius.circular(alto * 0.45),
-        border: Border.all(color: Color.lerp(color, Colors.black, 0.25)!, width: 2),
+        borderRadius: BorderRadius.circular(alto * 0.3), // Borde más redondeado
+        border: Border.all(color: Color.lerp(color, Colors.black, 0.25)!, width: 3),
         boxShadow: const [
-          BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 3)),
+          BoxShadow(color: Colors.black26, blurRadius: 6, offset: Offset(0, 4)),
         ],
       ),
     );

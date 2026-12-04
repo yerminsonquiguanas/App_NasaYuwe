@@ -3,11 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../controllers/alphabet_controller.dart';
-import '../../../core/constants/app_assets.dart';
-import '../../../models/alphabet_model.dart';
-import '../widgets/module_header.dart';
-import '../widgets/widgets_toys.dart';
+import '../../../../controllers/alphabet_controller.dart';
+import '../../../../core/constants/app_assets.dart';
+import '../../../../models/alphabet_model.dart';
+import '../../widgets/module_header.dart';
+import '../../widgets/widgets_toys.dart';
 
 const _cream = Color(0xFFF6EFDD);
 const _gold = Color(0xFFB8801F);
@@ -119,7 +119,7 @@ class _FallbackBackground extends StatelessWidget {
       ),
     );
   }
-}
+} 
 
 // ---------------------------------------------------------------------------
 // Secciones y cuadrícula

@@ -1,5 +1,5 @@
-/// Modelo de la pantalla de inicio.
-/// Contiene únicamente los datos (textos) que muestra la vista.
+
+/// Modelo de la pantalla de bienvenida EWA.
 class StartModel {
   const StartModel({
     required this.titulo,
@@ -13,11 +13,11 @@ class StartModel {
   final String lema;
   final String textoBoton;
 
-  /// Textos por defecto de la aplicación.
   static const predeterminado = StartModel(
     titulo: "KWE'SX YUWE PIYAKA",
-    subtitulo: "Aprendamos el Kwe'sx Yuwe juntos",
-    lema: "¡Jugando y aprendiendo,\nfortalecemos nuestra cultura!",
-    textoBoton: '¡VAMOS A APRENDER!',
+    subtitulo: "¡Aprendamos Kwe'sx Yuwe juntos!",
+    lema: "Jugando, explorando y aprendiendo,\n"
+        "fortalecemos nuestra lengua y cultura.",
+    textoBoton: "¡VAMOS A APRENDER!",
   );
 }

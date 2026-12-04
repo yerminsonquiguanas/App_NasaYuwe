@@ -52,15 +52,14 @@ class AlphabetModel {
   static final predeterminado = _build();
 
   static AlphabetModel _build() {
-    const audioDir = 'assets/audio/alphabets';
+    const audioRoot = 'assets/audio/alphabets';
     const stickerDir = 'assets/images/alphabets';
 
     // Adornos opcionales: id de la letra → archivo en assets/images/alphabets/.
-    // Agregue solo las que ya tenga, por ejemplo:  'p': 'pluma.png',
     const stickers = <String, String>{};
 
-    // Siete colores repartidos con paso 3: dos botones vecinos (al lado o
-    // debajo) nunca comparten color, con 3 a 6 columnas.
+    // Siete colores repartidos con paso 3: dos botones vecinos nunca
+    // comparten color, con 3 a 6 columnas.
     const palette = [
       Color(0xFF3DAE5B), // verde
       Color(0xFF2F7FD8), // azul
@@ -72,44 +71,67 @@ class AlphabetModel {
     ];
     var n = 0;
 
-    AlphabetLetter letter(String label) {
+    // El audio de cada letra sigue este patrón:
+    //   assets/audio/alphabets/<folder>/<prefix><id>.mp3
+    // El id es la letra con la ç convertida en c (çh → ch).
+    AlphabetLetter letter(String label, String folder, String prefix) {
       final id = label.replaceAll('ç', 'c');
       final sticker = stickers[id];
       return AlphabetLetter(
         id: id,
         label: label,
-        audio: '$audioDir/alf_$id.mp3',
+        audio: '$audioRoot/$folder/$prefix$id.mp3',
         color: palette[(n++ * 3) % palette.length],
         sticker: sticker == null ? null : '$stickerDir/$sticker',
       );
     }
 
-    List<AlphabetLetter> group(String letters) =>
-        [for (final l in letters.split(' ')) letter(l)];
+    AlphabetSection section(
+      String title,
+      String letters, {
+      required String folder,
+      required String prefix,
+    }) =>
+        AlphabetSection(
+          title: title,
+          letters: [
+            for (final l in letters.split(' ')) letter(l, folder, prefix),
+          ],
+        );
 
     return AlphabetModel(
       title: 'El alfabeto',
       common: TextCommon.predeterminado,
       sections: [
-        AlphabetSection(
-          title: 'Consonantes Básicas',
-          letters: group('p t ç k m n b d z g l s j y w r'),
+        section(
+          'Consonantes Básicas',
+          'p t ç k m n b d z g l s j y w r',
+          folder: 'consonante_basica',
+          prefix: 'conBasica_',
         ),
-        AlphabetSection(
-          title: 'Consonantes Palatalizadas',
-          letters: group('px tx çx kx nx bx dx zx gx lx sx jx vx fx'),
+        section(
+          'Consonantes Palatalizadas',
+          'px tx çx kx nx bx dx zx gx lx sx jx vx fx',
+          folder: 'consonante_palatalizada',
+          prefix: 'conPalatalizada_',
         ),
-        AlphabetSection(
-          title: 'Consonantes Oclusivas Sordas Aspiradas',
-          letters: group('ph th çh kh'),
+        section(
+          'Consonantes Oclusivas Sordas Aspiradas',
+          'ph th çh kh',
+          folder: 'con_os_aspirada',
+          prefix: 'conOSAspirada_',
         ),
-        AlphabetSection(
-          title: 'Consonantes Oclusivas Sordas Palatales Aspiradas',
-          letters: group('pxh txh çxh kxh'),
+        section(
+          'Consonantes Oclusivas Sordas Palatales Aspiradas',
+          'pxh txh çxh kxh',
+          folder: 'con_osp_aspirada',
+          prefix: 'conOSPAspirada_',
         ),
-        AlphabetSection(
-          title: 'Consonante Retrofleja',
-          letters: group('rr'),
+        section(
+          'Consonante Retrofleja',
+          'rr',
+          folder: 'consonante_retrofleja',
+          prefix: 'conRetrofleja_',
         ),
       ],
     );

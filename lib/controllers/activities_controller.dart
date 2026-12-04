@@ -18,7 +18,20 @@ class ActivitiesController extends ChangeNotifier {
   List<Activity> get actividades => _model.actividades;
   static const _rutasPropias = {
     'vocales': AppRoutes.vocales,
-    'alfabeto': AppRoutes.alfabeto
+    'alfabeto': AppRoutes.alfabeto,
+    'numeros': AppRoutes.numeros,
+    'colores': AppRoutes.colores,
+    'familia': AppRoutes.familia,
+    'animales': AppRoutes.animales,
+    'plantas': AppRoutes.plantas,
+    'productos': AppRoutes.productos,
+    'utensilios': AppRoutes.utensilios,
+    'fases': AppRoutes.fases,
+    'meses': AppRoutes.meses,
+    'tiempos': AppRoutes.tiempos,
+    'cuentos': AppRoutes.cuentos,
+    'juegos': AppRoutes.juegos,
+    'dibujos': AppRoutes.dibujos,
   };
 
   /// Abre el módulo elegido, pasándole la actividad como argumento.
