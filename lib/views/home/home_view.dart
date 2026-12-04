@@ -114,7 +114,7 @@ class _HomeViewState extends State<HomeView>
                         height: personajesAlto,
                         width: w * 0.5,
                         child: Image.asset(
-                          AppAssets.logoPiya,
+                          AppAssets.home,
                           fit: BoxFit.contain,
                           errorBuilder: (_, __, ___) => const Icon(
                             Icons.people,
@@ -134,7 +134,7 @@ class _HomeViewState extends State<HomeView>
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             _BotonImagen(
-                              asset: AppAssets.logoPiya,
+                              asset: AppAssets.iconInfo,
                               etiqueta: model.etiquetaInfo,
                               size: botonSize,
                               iconoRespaldo: Icons.info,
@@ -143,7 +143,7 @@ class _HomeViewState extends State<HomeView>
                             ),
                             SizedBox(height: espacio),
                             _BotonImagen(
-                              asset: AppAssets.logoPiya,
+                              asset: AppAssets.iconIa,
                               etiqueta: model.etiquetaChatbot,
                               size: botonSize,
                               iconoRespaldo: Icons.smart_toy,
@@ -161,7 +161,7 @@ class _HomeViewState extends State<HomeView>
                       child: Padding(
                         padding: EdgeInsets.only(right: margen),
                         child: _BotonImagen(
-                          asset: AppAssets.logoPiya,
+                          asset: AppAssets.iconPlay,
                           etiqueta: model.etiquetaActividades,
                           size: botonSize * 1.1,
                           iconoRespaldo: Icons.play_arrow_rounded,
@@ -187,10 +187,10 @@ class _HomeViewState extends State<HomeView>
                               style: TextStyle(
                                 fontSize: tituloSize,
                                 fontWeight: FontWeight.w800,
-                                color: AppColors.tituloNaranja,
+                                color: const Color.fromARGB(255, 255, 191, 14),
                                 shadows: const [
                                   Shadow(
-                                    color: Colors.black54,
+                                    color: Color.fromARGB(255, 0, 0, 0),
                                     blurRadius: 6,
                                     offset: Offset(1, 2),
                                   ),

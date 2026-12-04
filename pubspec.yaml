@@ -16,11 +16,20 @@ dependencies:
   provider: ^6.1.2        # inyección y notificación de controladores
   audioplayers: ^6.1.0    # audio multiplataforma
   csv: ^6.0.0             # parseo del diccionario
+  image_gallery_saver_plus: ^5.1.1 # Guarda imagen en la galería
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/icons/icon_ewa.png"
+  min_sdk_android: 21
+  remove_alpha_ios: true
 
 flutter:
   uses-material-design: true
@@ -29,6 +38,7 @@ flutter:
     - assets/images/background/
     - assets/images/characters/
     - assets/images/icons/
+    - assets/images/home/
     - assets/images/vocals/vocales_sencillas/
     - assets/images/vocals/vocales_largas/
     - assets/images/vocals/vocales_nasales/
@@ -37,11 +47,18 @@ flutter:
     - assets/images/vocals/vocales_interruptas/
     - assets/images/vocals/vocales_nasales_aspiradas/
     - assets/images/vocals/vocales_aspiradas/
+    - assets/images/family/
+    - assets/images/animals/
+    - assets/images/plants/
+    - assets/images/products/
+    - assets/images/utensils/
+    - assets/images/phases/
+    - assets/images/games/animals/
     
-
     #Audios
     - assets/audio/home/
-    - assets/audio/vocals/vocals_sencillas/
+    #Vocals
+    - assets/audio/vocals/vocals_sencillas/ 
     - assets/audio/vocals/vocals_largas/
     - assets/audio/vocals/vocals_nasales_alargadas/
     - assets/audio/vocals/vocals_nasales/
@@ -49,3 +66,33 @@ flutter:
     - assets/audio/vocals/vocals_interruptas/
     - assets/audio/vocals/vocals_nasales_aspiradas/
     - assets/audio/vocals/vocals_aspiradas/
+    #Alphabet
+    - assets/audio/alphabets/consonante_basica/
+    - assets/audio/alphabets/consonante_palatalizada/
+    - assets/audio/alphabets/con_os_aspirada/
+    - assets/audio/alphabets/con_osp_aspirada/
+    - assets/audio/alphabets/consonante_retrofleja/
+    #Numbers
+    - assets/audio/numbers/numeros_uno_veinte/
+    - assets/audio/numbers/decenas/
+    - assets/audio/numbers/centenas/
+    #Colors
+    - assets/audio/colors/
+    #Family
+    - assets/audio/family/
+    #Animals
+    - assets/audio/animals/
+    #Plants
+    - assets/audio/plants/
+    #Products
+    - assets/audio/products/
+    # utensils
+    - assets/audio/utensils/
+    # phases
+    - assets/audio/phases/
+    # months
+    - assets/audio/months/
+    # times
+    - assets/audio/times/
+    #stories
+    - assets/audio/stories/
